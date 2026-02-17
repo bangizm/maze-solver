@@ -1,5 +1,35 @@
 from tkinter import Tk, BOTH, Canvas
 
+
+class Point:
+    def __init__(self, x, y):
+        self.x, self.y = x, y
+
+class Line:
+    def __init__(self, point1, point2):
+        self.point1, self.point2  = point1, point2
+
+    def draw(self, tk_canvas: Canvas, fill_color: str = "black"):
+        tk_canvas.create_line(self.point1.x, self.point1.y, self.point2.x, self.point2.y, fill=fill_color, width=2)
+
+class Cell:
+    def __init__(self, window):
+        self.has_left_wall, self.has_right_wall = True, True
+        self.has_top_wall, self.has_bottom_wall = True, True
+        self.__x1, self.__x2 = -1, -1
+        self.__y1, self.__y2 = -1, -1
+        self.__win = window
+    def draw(self, x1, y1, x2, y2):
+        self.__x1, self.__y1, self.__x2, self.__y2 = x1, y1, x2, y2
+        if self.has_left_wall:
+            self.__win.draw_line(Line(Point(x1,y1), Point(x1,y2)), fill_color="black")
+        if self.has_right_wall:
+            self.__win.draw_line(Line(Point(x2,y1), Point(x2,y2)), fill_color="black")
+        if self.has_top_wall:
+            self.__win.draw_line(Line(Point(x1,y1), Point(x2,y1)), fill_color="black")
+        if self.has_bottom_wall:
+            self.__win.draw_line(Line(Point(x1,y2), Point(x2,y2)), fill_color="black")
+
 class Window:
     def __init__(self, width, height):
         self.__root = Tk()
@@ -9,6 +39,9 @@ class Window:
         self.__canvas.pack(fill=BOTH, expand=1)
         self.__running = False
         self.__root.protocol("WM_DELETE_WINDOW", self.close)
+
+    def draw_line(self, line, fill_color="black"):
+        line.draw(self.__canvas, fill_color)
 
     def redraw(self):
         self.__root.update_idletasks()

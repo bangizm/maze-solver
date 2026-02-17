@@ -13,7 +13,7 @@ class Line:
         tk_canvas.create_line(self.point1.x, self.point1.y, self.point2.x, self.point2.y, fill=fill_color, width=2)
 
 class Cell:
-    def __init__(self, window):
+    def __init__(self, window = None):
         self.has_left_wall, self.has_right_wall = True, True
         self.has_top_wall, self.has_bottom_wall = True, True
         self.__x1, self.__x2 = -1, -1
@@ -22,6 +22,8 @@ class Cell:
 
     def draw(self, x1, y1, x2, y2):
         self.__x1, self.__y1, self.__x2, self.__y2 = x1, y1, x2, y2
+        if not self.__win:
+            return self
         if self.has_left_wall:
             self.__win.draw_line(Line(Point(x1,y1), Point(x1,y2)), fill_color="black")
         if self.has_right_wall:
@@ -34,6 +36,8 @@ class Cell:
     
     def draw_move(self, to_cell, undo=False):
         line_color = "gray" if undo else "red"
+        if not self.__win:
+            return
         self.__win.draw_line(
             Line(
                 Point((self.__x1 + self.__x2)/2, (self.__y1 + self.__y2)/2), 

@@ -14,14 +14,15 @@ class Maze:
         self.__win = win
         self.__cells: list[list[Cell]] = [[]] # [col][row]
         self.__create_cells()
+        self.__break_entrance_and_exit()
     
     def __create_cells(self):
         self.__cells = [[Cell(self.__win) for _ in range(self.__num_rows)] for _ in range(self.__num_cols)]
         for col_idx in range(self.__num_cols):
             for row_idx in range(self.__num_rows):
-                self.__draw_cells(col_idx, row_idx)
+                self.__draw_cell(col_idx, row_idx)
 
-    def __draw_cells(self, col_idx, row_idx):
+    def __draw_cell(self, col_idx, row_idx):
         # calc x, y of the cell based on col_idx, row_idx
         #print(f"Drawing cell at col_idx={col_idx}, row_idx={row_idx} <> {self.__cells[col_idx][row_idx]}")
         self.__cells[col_idx][row_idx].draw(
@@ -37,4 +38,11 @@ class Maze:
         if not self.__win:
             return
         self.__win.redraw()
-        sleep(0.05)
+        sleep(0.01)
+    
+    def __break_entrance_and_exit(self):
+        # break entrance and exit
+        self.__cells[0][0].has_top_wall = False
+        self.__draw_cell(0, 0)
+        self.__cells[-1][-1].has_bottom_wall = False
+        self.__draw_cell(self.__num_cols - 1, self.__num_rows - 1)

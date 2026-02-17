@@ -24,14 +24,10 @@ class Cell:
         self.__x1, self.__y1, self.__x2, self.__y2 = x1, y1, x2, y2
         if not self.__win:
             return self
-        if self.has_left_wall:
-            self.__win.draw_line(Line(Point(x1,y1), Point(x1,y2)), fill_color="black")
-        if self.has_right_wall:
-            self.__win.draw_line(Line(Point(x2,y1), Point(x2,y2)), fill_color="black")
-        if self.has_top_wall:
-            self.__win.draw_line(Line(Point(x1,y1), Point(x2,y1)), fill_color="black")
-        if self.has_bottom_wall:
-            self.__win.draw_line(Line(Point(x1,y2), Point(x2,y2)), fill_color="black")
+        self.__win.draw_line(Line(Point(x1,y1), Point(x1,y2)), fill_color="black" if self.has_left_wall else "white")
+        self.__win.draw_line(Line(Point(x2,y1), Point(x2,y2)), fill_color="black" if self.has_right_wall else "white")
+        self.__win.draw_line(Line(Point(x1,y1), Point(x2,y1)), fill_color="black" if self.has_top_wall else "white")
+        self.__win.draw_line(Line(Point(x1,y2), Point(x2,y2)), fill_color="black" if self.has_bottom_wall else "white")
         return self
     
     def draw_move(self, to_cell, undo=False):

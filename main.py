@@ -5,9 +5,9 @@ from maze import Maze
 def main():
     win = Window(800, 600)
     maze = Maze(
-        x1=50, y1=50,
-        num_rows=10, num_cols=10,
-        cell_size_x=50, cell_size_y=50,
+        x1=40, y1=30,
+        num_rows=12, num_cols=16,
+        cell_size_x=45, cell_size_y=45,
         win=win
     )
     #win.draw_line(Line(Point(50,50), Point(750,550)), fill_color="red")

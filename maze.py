@@ -21,6 +21,7 @@ class Maze:
             random.seed(seed)
         self.__break_walls_r(0, 0)
         self.__reset_cells_visited()
+        self.solve()
     
     def __create_cells(self):
         self.__cells = [[Cell(self.__win) for _ in range(self.__num_rows)] for _ in range(self.__num_cols)]
@@ -44,7 +45,7 @@ class Maze:
         if not self.__win:
             return
         self.__win.redraw()
-        sleep(0.01)
+        sleep(0.05)
     
     def __break_entrance_and_exit(self):
         # break entrance and exit
@@ -103,3 +104,34 @@ class Maze:
         for col_idx in range(self.__num_cols):
             for row_idx in range(self.__num_rows):
                 self.__cells[col_idx][row_idx].visited = False
+    
+    def solve(self):
+        return self.__solve_r(0, 0)
+    
+    def __solve_r(self, i, j):
+        self.__cells[i][j].visited = True
+        self.__animate()
+        if i == self.__num_cols - 1 and j == self.__num_rows - 1:
+            return True # found a solution, return True to indicate success
+        
+        # get unvisited neighbors that are connected (no wall in between)
+        neighbors = []
+        if i > 0 and not self.__cells[i-1][j].visited and not self.__cells[i][j].has_left_wall:
+            neighbors.append((i-1, j))
+        if i < self.__num_cols - 1 and not self.__cells[i+1][j].visited and not self.__cells[i][j].has_right_wall:
+            neighbors.append((i+1, j))
+        if j > 0 and not self.__cells[i][j-1].visited and not self.__cells[i][j].has_top_wall:
+            neighbors.append((i, j-1))
+        if j < self.__num_rows - 1 and not self.__cells[i][j+1].visited and not self.__cells[i][j].has_bottom_wall:
+            neighbors.append((i, j+1))
+        
+        for next_i, next_j in neighbors:
+            self.__cells[i][j].draw_move(self.__cells[next_i][next_j])
+            result = self.__solve_r(next_i, next_j)
+            if result is True:
+                return True # found a solution in the recursive call, propagate success up the call stack
+            self.__cells[i][j].draw_move(self.__cells[next_i][next_j], undo=True)
+        
+        # backtrack
+        self.__animate()
+        return False

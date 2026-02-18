@@ -21,7 +21,6 @@ class Maze:
             random.seed(seed)
         self.__break_walls_r(0, 0)
         self.__reset_cells_visited()
-        self.solve()
     
     def __create_cells(self):
         self.__cells = [[Cell(self.__win) for _ in range(self.__num_rows)] for _ in range(self.__num_cols)]
@@ -45,7 +44,7 @@ class Maze:
         if not self.__win:
             return
         self.__win.redraw()
-        sleep(0.05)
+        sleep(0.01)
     
     def __break_entrance_and_exit(self):
         # break entrance and exit
@@ -132,6 +131,4 @@ class Maze:
                 return True # found a solution in the recursive call, propagate success up the call stack
             self.__cells[i][j].draw_move(self.__cells[next_i][next_j], undo=True)
         
-        # backtrack
-        self.__animate()
         return False

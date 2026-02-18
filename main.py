@@ -8,7 +8,8 @@ def main():
         x1=40, y1=30,
         num_rows=12, num_cols=16,
         cell_size_x=45, cell_size_y=45,
-        win=win
+        win=win,
+        seed=14
     )
     #win.draw_line(Line(Point(50,50), Point(750,550)), fill_color="red")
     #win.draw_line(Line(Point(50,50), Point(50,550)), fill_color="grey")
